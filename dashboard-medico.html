@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Médico — Cuidari</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .patient-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--gray-light); margin-bottom: 8px; cursor: pointer; }
+    .patient-row.alert { border-left: 3px solid var(--amber); padding-left: 10px; background: var(--amber-light); }
+    .p-avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+    .p-name { font-size: 13px; font-weight: 500; }
+    .p-info { font-size: 11px; color: #999; margin-top: 2px; }
+    .p-progress { height: 3px; border-radius: 2px; background: var(--border); margin-top: 5px; }
+    .p-bar { height: 100%; border-radius: 2px; background: var(--green); }
+    .agenda-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--gray-light); margin-bottom: 8px; }
+    .agenda-time { font-size: 13px; font-weight: 500; color: var(--green-text); min-width: 42px; flex-shrink: 0; }
+    .agenda-info { flex: 1; }
+    .agenda-name { font-size: 13px; font-weight: 500; }
+    .agenda-type { font-size: 11px; color: #999; margin-top: 2px; }
+    .quest-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--gray-light); margin-bottom: 8px; }
+    .quest-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .quest-name { font-size: 13px; font-weight: 500; }
+    .quest-time { font-size: 11px; color: #999; margin-top: 2px; }
+    .quest-btn { font-size: 12px; color: var(--green-text); font-weight: 500; margin-left: auto; cursor: pointer; white-space: nowrap; }
+    .msg-item { padding: 12px 14px; border-radius: 8px; background: var(--gray-light); margin-bottom: 8px; }
+    .msg-item.unread { background: var(--green-light); }
+    .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .msg-from { font-size: 12px; font-weight: 500; color: #1a1a18; }
+    .msg-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .msg-text { font-size: 13px; color: #555; line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon" style="width:28px;height:28px;border-radius:7px;">
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+          <circle cx="9" cy="6" r="3.5" fill="white"/>
+          <path d="M3 15c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span>Cuidari</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-item active" href="dashboard-medico.html">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+        Painel
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 14c0-2.761 2.239-5 5-5s5 2.239 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+        Pacientes
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Agenda
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Questionários
+        <span class="sidebar-badge">3</span>
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M13 3H3a1 1 0 00-1 1v7a1 1 0 001 1h3l2 2 2-2h3a1 1 0 001-1V4a1 1 0 00-1-1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+        Mensagens
+        <span class="sidebar-badge">5</span>
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M5 6h6M5 9h4M5 12h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Receitas
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">KF</div>
+        <div>
+          <p class="sidebar-uname">Dra. Karina</p>
+          <p class="sidebar-urole">CRM-SP 104.349</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="dash-topbar">
+      <div>
+        <h1 class="dash-title">Painel médico</h1>
+        <p class="dash-sub">Quinta-feira, 1 de maio · 3 consultas hoje</p>
+      </div>
+      <button class="btn btn-green">+ Nova receita</button>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <p class="metric-label">Pacientes ativos</p>
+        <p class="metric-val">18</p>
+        <p class="metric-delta">+2 este mês</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Consultas hoje</p>
+        <p class="metric-val">3</p>
+        <p class="metric-delta" style="color:#888;">14h · 16h · 17h30</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Questionários novos</p>
+        <p class="metric-val">3</p>
+        <p class="metric-delta warn">Aguardando revisão</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Mensagens não lidas</p>
+        <p class="metric-val">5</p>
+        <p class="metric-delta warn">De 4 pacientes</p>
+      </div>
+    </div>
+
+    <!-- ROW 1 -->
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <p class="dash-card-title">Pacientes em acompanhamento</p>
+        <div class="patient-row alert">
+          <div class="p-avatar" style="background:var(--amber-light); color:var(--amber-dark);">MC</div>
+          <div style="flex:1;">
+            <p class="p-name">Mariana Costa</p>
+            <p class="p-info">Sem. 6 · sem registrar peso há 5 dias</p>
+            <div class="p-progress"><div class="p-bar" style="width:50%;"></div></div>
+          </div>
+          <span class="tag tag-amber">Atenção</span>
+        </div>
+        <div class="patient-row">
+          <div class="p-avatar" style="background:var(--green-light); color:var(--green-dark);">RL</div>
+          <div style="flex:1;">
+            <p class="p-name">Ricardo Lopes</p>
+            <p class="p-info">Sem. 4 · consulta em 3 dias</p>
+            <div class="p-progress"><div class="p-bar" style="width:33%;"></div></div>
+          </div>
+          <span class="tag tag-green">No prazo</span>
+        </div>
+        <div class="patient-row">
+          <div class="p-avatar" style="background:var(--green-light); color:var(--green-dark);">PS</div>
+          <div style="flex:1;">
+            <p class="p-name">Patricia Silva</p>
+            <p class="p-info">Sem. 2 · início recente</p>
+            <div class="p-progress"><div class="p-bar" style="width:17%;"></div></div>
+          </div>
+          <span class="tag tag-green">No prazo</span>
+        </div>
+        <a href="#" style="font-size:13px; color:var(--green-text); font-weight:500; text-decoration:none; display:block; margin-top:4px;">Ver todos os pacientes →</a>
+      </div>
+
+      <div class="dash-card">
+        <p class="dash-card-title">Agenda de hoje</p>
+        <div class="agenda-item">
+          <span class="agenda-time">14h00</span>
+          <div class="agenda-info">
+            <p class="agenda-name">Fernanda Gomes</p>
+            <p class="agenda-type">Retorno virtual · Plano Padrão</p>
+          </div>
+          <span class="tag tag-green">Confirmada</span>
+        </div>
+        <div class="agenda-item">
+          <span class="agenda-time">16h00</span>
+          <div class="agenda-info">
+            <p class="agenda-name">Carlos Mendes</p>
+            <p class="agenda-type">1ª consulta presencial · Plano Essencial</p>
+          </div>
+          <span class="tag tag-green">Confirmada</span>
+        </div>
+        <div class="agenda-item">
+          <span class="agenda-time">17h30</span>
+          <div class="agenda-info">
+            <p class="agenda-name">Beatriz Alves</p>
+            <p class="agenda-type">Retorno virtual · Plano Premium</p>
+          </div>
+          <span class="tag tag-gray">Aguardando</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <p class="dash-card-title">Questionários para revisar</p>
+        <div class="quest-item">
+          <div class="quest-dot" style="background:var(--green);"></div>
+          <div style="flex:1;">
+            <p class="quest-name">Carlos Mendes</p>
+            <p class="quest-time">Enviado hoje · consulta às 16h</p>
+          </div>
+          <span class="quest-btn">Ver →</span>
+        </div>
+        <div class="quest-item">
+          <div class="quest-dot" style="background:var(--amber);"></div>
+          <div style="flex:1;">
+            <p class="quest-name">Julia Rocha</p>
+            <p class="quest-time">Enviado ontem · aguarda agendamento</p>
+          </div>
+          <span class="quest-btn">Ver →</span>
+        </div>
+        <div class="quest-item">
+          <div class="quest-dot" style="background:var(--amber);"></div>
+          <div style="flex:1;">
+            <p class="quest-name">André Martins</p>
+            <p class="quest-time">Enviado há 2 dias · aguarda agendamento</p>
+          </div>
+          <span class="quest-btn">Ver →</span>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <p class="dash-card-title">Mensagens recentes</p>
+        <div class="msg-item unread">
+          <div class="msg-header">
+            <span class="msg-from">Mariana Costa</span>
+            <div class="msg-dot"></div>
+          </div>
+          <p class="msg-text">Dra., tive enjoo ontem depois de tomar o medicamento. É normal?</p>
+        </div>
+        <div class="msg-item unread">
+          <div class="msg-header">
+            <span class="msg-from">Ricardo Lopes</span>
+            <div class="msg-dot"></div>
+          </div>
+          <p class="msg-text">Posso remarcar a consulta de quinta para sexta?</p>
+        </div>
+        <div class="msg-item">
+          <div class="msg-header">
+            <span class="msg-from">Patricia Silva</span>
+          </div>
+          <p class="msg-text">Registrei o peso hoje: 84,1 kg. Obrigada pelo suporte!</p>
+        </div>
+        <a href="#" style="font-size:13px; color:var(--green-text); font-weight:500; text-decoration:none; display:block; margin-top:4px;">Ver todas as mensagens →</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

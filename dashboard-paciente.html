@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Área — Cuidari</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .progress-bar { height: 4px; border-radius: 2px; background: var(--border); margin-top: 6px; }
+    .progress-fill { height: 100%; border-radius: 2px; background: var(--green); }
+    .consult-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--gray-light); margin-bottom: 8px; }
+    .consult-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .consult-info { flex: 1; }
+    .consult-title { font-size: 13px; font-weight: 500; }
+    .consult-sub { font-size: 11px; color: #999; margin-top: 2px; }
+    .msg-item { padding: 12px 14px; border-radius: 8px; background: var(--gray-light); margin-bottom: 8px; }
+    .msg-item.unread { background: var(--green-light); }
+    .msg-from { font-size: 12px; font-weight: 500; color: var(--green-text); margin-bottom: 4px; }
+    .msg-text { font-size: 13px; color: #555; line-height: 1.5; }
+    .msg-time { font-size: 11px; color: #aaa; margin-top: 5px; }
+    .rx-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--gray-light); margin-bottom: 8px; }
+    .rx-icon { width: 30px; height: 30px; border-radius: 7px; background: var(--green-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rx-info { flex: 1; }
+    .rx-name { font-size: 13px; font-weight: 500; }
+    .rx-detail { font-size: 11px; color: #999; margin-top: 2px; }
+    .rx-dl { font-size: 12px; color: var(--green-text); font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .chart-area { display: flex; align-items: flex-end; gap: 8px; height: 90px; border-bottom: 0.5px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; }
+    .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+    .bar { width: 100%; border-radius: 3px 3px 0 0; background: var(--green-mid); }
+    .bar.current { background: var(--green); }
+    .bar-label { font-size: 10px; color: #aaa; }
+    .next-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 6px 14px; border-radius: 20px; background: var(--green-light); color: var(--green-dark); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon" style="width:28px;height:28px;border-radius:7px;">
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+          <circle cx="9" cy="6" r="3.5" fill="white"/>
+          <path d="M3 15c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span>Cuidari</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-item active" href="dashboard-paciente.html">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>
+        Início
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 14c0-2.761 2.239-5 5-5s5 2.239 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+        Meu perfil
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M5 1v4M11 1v4M2 7h12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Consultas
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><polyline points="2,12 6,6 9,9 12,4 14,7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        Evolução
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M5 6h6M5 9h4M5 12h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Receitas
+      </a>
+      <a class="sidebar-item" href="#">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M13 3H3a1 1 0 00-1 1v7a1 1 0 001 1h3l2 2 2-2h3a1 1 0 001-1V4a1 1 0 00-1-1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+        Mensagens
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">MC</div>
+        <div>
+          <p class="sidebar-uname">Mariana Costa</p>
+          <p class="sidebar-urole">Plano Padrão</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="dash-topbar">
+      <div>
+        <h1 class="dash-title">Olá, Mariana</h1>
+        <p class="dash-sub">Semana 6 do seu tratamento · Plano Padrão</p>
+      </div>
+      <span class="next-pill">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="#085041" stroke-width="1.2"/><path d="M4 1v2M8 1v2M1 5h10" stroke="#085041" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Próxima consulta: 12 mai
+      </span>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <p class="metric-label">Peso atual</p>
+        <p class="metric-val">78,2 kg</p>
+        <p class="metric-delta">▼ 4,3 kg desde o início</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Meta</p>
+        <p class="metric-val">70 kg</p>
+        <p class="metric-delta" style="color:#888;">8,2 kg restantes</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Consultas realizadas</p>
+        <p class="metric-val">2 / 4</p>
+        <p class="metric-delta" style="color:#888;">2 restantes no plano</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Dias em tratamento</p>
+        <p class="metric-val">42</p>
+        <p class="metric-delta" style="color:#888;">48 dias restantes</p>
+      </div>
+    </div>
+
+    <!-- ROW 1 -->
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <p class="dash-card-title">Evolução de peso</p>
+        <div class="chart-area">
+          <div class="bar-wrap"><div class="bar" style="height:80px;"></div><span class="bar-label">Sem 1</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:70px;"></div><span class="bar-label">Sem 2</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:63px;"></div><span class="bar-label">Sem 3</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:57px;"></div><span class="bar-label">Sem 4</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:50px;"></div><span class="bar-label">Sem 5</span></div>
+          <div class="bar-wrap"><div class="bar current" style="height:44px;"></div><span class="bar-label">Sem 6</span></div>
+        </div>
+        <p style="font-size:11px; color:#aaa;">82,5 → 78,2 kg · tendência de queda constante</p>
+      </div>
+
+      <div class="dash-card">
+        <p class="dash-card-title">Próximas consultas</p>
+        <div class="consult-item">
+          <div class="consult-icon" style="background:var(--green-light);">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="#1D9E75" stroke-width="1.2"/><path d="M5 1v4M11 1v4M2 7h12" stroke="#1D9E75" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="consult-info">
+            <p class="consult-title">Retorno médico</p>
+            <p class="consult-sub">Dra. Karina · Virtual · 12 mai, 14h</p>
+          </div>
+          <span class="tag tag-green">Agendada</span>
+        </div>
+        <div class="consult-item">
+          <div class="consult-icon" style="background:var(--blue-light);">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="#378ADD" stroke-width="1.2"/><path d="M5 1v4M11 1v4M2 7h12" stroke="#378ADD" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="consult-info">
+            <p class="consult-title">Retorno médico</p>
+            <p class="consult-sub">Dra. Karina · Virtual · 09 jun, 10h</p>
+          </div>
+          <span class="tag tag-gray">Pendente</span>
+        </div>
+        <div style="margin-top:8px;">
+          <p style="font-size:12px; color:#888; margin-bottom:6px;">Progresso do plano</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:50%;"></div></div>
+          <p style="font-size:11px; color:#aaa; margin-top:4px;">2 de 4 consultas realizadas</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <p class="dash-card-title">Mensagens recentes</p>
+        <div class="msg-item unread">
+          <p class="msg-from">Dra. Karina Ferreira</p>
+          <p class="msg-text">Mariana, lembre de registrar o peso amanhã cedo, em jejum. Os resultados estão ótimos!</p>
+          <p class="msg-time">Hoje, 09:14</p>
+        </div>
+        <div class="msg-item">
+          <p class="msg-from">Dra. Karina Ferreira</p>
+          <p class="msg-text">Ajustei a posologia do medicamento. A nova receita já está disponível na plataforma.</p>
+          <p class="msg-time">27 abr, 16:42</p>
+        </div>
+        <a href="#" style="font-size:13px; color:var(--green-text); font-weight:500; text-decoration:none; display:block; margin-top:4px;">Ver todas as mensagens →</a>
+      </div>
+
+      <div class="dash-card">
+        <p class="dash-card-title">Receitas disponíveis</p>
+        <div class="rx-item">
+          <div class="rx-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="1" width="10" height="12" rx="1.5" stroke="#1D9E75" stroke-width="1.2" fill="none"/><path d="M4 5h6M4 7.5h4M4 10h5" stroke="#1D9E75" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="rx-info">
+            <p class="rx-name">Semaglutida 0,5mg</p>
+            <p class="rx-detail">Emitida em 28 abr · válida 90 dias</p>
+          </div>
+          <span class="rx-dl">Baixar</span>
+        </div>
+        <div class="rx-item">
+          <div class="rx-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="1" width="10" height="12" rx="1.5" stroke="#1D9E75" stroke-width="1.2" fill="none"/><path d="M4 5h6M4 7.5h4M4 10h5" stroke="#1D9E75" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="rx-info">
+            <p class="rx-name">Metformina 500mg</p>
+            <p class="rx-detail">Emitida em 01 abr · válida 90 dias</p>
+          </div>
+          <span class="rx-dl">Baixar</span>
+        </div>
+        <a href="#" style="font-size:13px; color:var(--green-text); font-weight:500; text-decoration:none; display:block; margin-top:4px;">Ver todas as receitas →</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
